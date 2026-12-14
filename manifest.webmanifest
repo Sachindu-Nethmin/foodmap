@@ -1,0 +1,16 @@
+{
+  "name": "FoodMap",
+  "short_name": "FoodMap",
+  "description": "Surplus food on one street, hungry neighbours on the next. FoodMap puts both on the same map.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b2a45",
+  "theme_color": "#0b2a45",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

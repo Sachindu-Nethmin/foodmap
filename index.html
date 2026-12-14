@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b2a45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FoodMap</title>
+<meta name="description" content="FoodMap: a gamified food-sharing map that links food donors, volunteer helpers and receiving partners.">
+<link rel="icon" type="image/png" href="/foodmap/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/foodmap/icons/icon-192.png">
+<link rel="manifest" href="/foodmap/manifest.webmanifest">
+<script>
+  (function () { var q = new URLSearchParams(location.search); if (q.get("lite")) document.documentElement.dataset.lite = "1"; })();
+</script>
+  <script type="module" crossorigin src="/foodmap/assets/index-CTp9jwYm.js"></script>
+  <link rel="modulepreload" crossorigin href="/foodmap/assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="modulepreload" crossorigin href="/foodmap/assets/maplibre-Dgku7pDG.js">
+  <link rel="stylesheet" crossorigin href="/foodmap/assets/maplibre-BeIu9qzF.css">
+  <link rel="stylesheet" crossorigin href="/foodmap/assets/index-Bp4WSwvY.css">
+</head>
+<body>
+<div id="phone" class="onb-on">
+  <div class="status" aria-hidden="true"><span>9:41</span>
+    <span style="display:flex;gap:6px;align-items:center">
+      <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+      <svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .7 10.2 10.2 0 0 0 .8 3.6L2 4.8a8.5 8.5 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 4.1 6.8 6.8 0 0 0 3.2 6l1.2 1.2c1-.9 2.2-1.4 3.6-1.4ZM8 9.2c.5 0 1 .2 1.3.5L8 11 6.7 9.7c.3-.3.8-.5 1.3-.5Z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 27 12" style="height:12px"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" fill="currentColor" opacity=".5"/></svg>
+    </span>
+  </div>
+  <div class="island" id="island" aria-live="polite">
+    <div class="ia"><div class="ic" id="iaIc"><i data-ico="scooter"></i></div><div class="it"><b id="iaT">Heading to pickup</b><small id="iaS">Royal Gardens · 3.1 km</small></div><div class="eta"><span id="iaEta">6</span><small>min</small></div><button class="iaX" id="iaCancel" type="button" aria-label="Cancel mission"><i data-ico="close"></i></button></div>
+    <div class="pb"><i id="iaPb"></i></div>
+  </div>
+
+  <!-- MAP -->
+  <div id="mapwrap">
+    <div id="gl" role="application" aria-label="3D map of Sri Lanka showing surplus food and people who need it. Use List view for a screen-reader friendly version."></div>
+  </div>
+
+
+  <div class="netBanner" role="status"><span aria-hidden="true"><i data-ico="alert"></i></span><span>Poor connection · actions are queued and sent when you are back online. Pickup and handover codes still work offline.</span></div>
+  <div class="topbar" id="topbar">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="color:var(--label2)"><circle cx="8.5" cy="8.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m13.5 13.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <button class="q" id="searchBtn" aria-label="Search food, places and people who need help"><span data-i="search">Search food & places</span></button>
+      <button class="avatarBtn" id="avatarBtn" aria-label="Your profile, level 3, 62 percent to next level">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="var(--fill)" stroke-width="3"/><circle id="lvRing" cx="20" cy="20" r="18" fill="none" stroke="var(--tint)" stroke-width="3" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="43" transform="rotate(-90 20 20)"/></svg>
+        <span aria-hidden="true">N</span>
+      </button>
+    </div>
+    <div class="seg onmap" role="tablist" aria-label="I am using FoodMap as">
+      <button role="tab" aria-selected="true" data-role="helper" data-i="helper">Helper</button>
+      <button role="tab" aria-selected="false" data-role="donor" data-i="donor">Donor</button>
+      <button role="tab" aria-selected="false" data-role="receiver" data-i="receiver">Receiver</button>
+    </div>
+    <div class="chips" role="group" aria-label="Filter map">
+      <button class="chip scorePill" id="scorePill" aria-label="Good-Will points"><span class="dot" aria-hidden="true"></span><span id="pScore">1,240</span><span class="sep" aria-hidden="true"></span><span aria-hidden="true" style="color:#FF6B2C"><i data-ico="flame"></i></span><span id="pStreak">5</span></button>
+      <button class="demoBtn" id="demoBtn" aria-label="Open the guided demo for judges">▶ Guided demo</button>
+      <button class="chip" aria-pressed="true" data-f="all">All</button>
+      <button class="chip" aria-pressed="false" data-f="meal"><i style="background:var(--red)"></i>Meals</button>
+      <button class="chip" aria-pressed="false" data-f="harvest"><i style="background:var(--orange)"></i>Harvest</button>
+      <button class="chip" aria-pressed="false" data-f="pet"><i style="background:var(--indigo)"></i>Pets</button>
+      <button class="chip" aria-pressed="false" data-f="need"><i style="background:var(--teal)"></i>Needs</button>
+    </div>
+  </div>
+
+  <div class="ctrls" id="ctrls">
+    <button id="btnForecast" aria-pressed="false" aria-label="AI surplus forecast"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2l1.6 4.6L16 8l-4.4 1.4L10 14l-1.6-4.6L4 8l4.4-1.4L10 2Zm8 9 .9 2.6L21.5 14.5l-2.6.9L18 18l-.9-2.6-2.6-.9 2.6-.9L18 11Zm-5 6 .6 1.7 1.7.6-1.7.6L13 22l-.6-1.7-1.7-.6 1.7-.6L13 17Z"/></svg></button>
+    <button id="btnList" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg></button>
+    <button id="btnLocate" aria-label="Show my location"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7.6 2.9L13.5 21 21 3Z"/></svg></button>
+  </div>
+
+  <!-- persistent map sheet -->
+  <section class="sheet peek" id="mapSheet" aria-label="Nearby">
+    <button class="grabber" id="grab" aria-label="Expand nearby list"></button>
+    <div class="sheetHead"><h2 class="title3" style="margin:0" id="sheetTitle">Nearby now</h2><button class="footnote tint" id="seeAll" style="min-height:44px">See All</button></div>
+    <div class="sheetBody" id="sheetBody"></div>
+  </section>
+
+  <!-- tab screens -->
+  <section class="screen" id="s-missions" aria-labelledby="h-missions"></section>
+  <section class="screen" id="s-share" aria-labelledby="h-share"></section>
+  <section class="screen" id="s-community" aria-labelledby="h-community"></section>
+  <section class="screen" id="s-impact" aria-labelledby="h-impact"></section>
+
+  <nav class="tabbar" role="tablist" aria-label="Main">
+    <button role="tab" aria-selected="true" data-tab="map"><svg viewBox="0 0 26 24" fill="currentColor"><path d="M9 2 2 4.6v17.2l7-2.6 8 2.6 7-2.6V2l-7 2.6L9 2Zm.9 2.3 6.2 2v14.9l-6.2-2V4.3Z"/></svg><span data-i="map">Map</span></button>
+    <button role="tab" aria-selected="false" data-tab="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg><span data-i="missions">Missions</span></button>
+    <button role="tab" aria-selected="false" data-tab="share"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm1 15.5h-2v-4H7v-2h4V7h2v4h4v2h-4v4Z"/></svg><span data-i="share">Share</span></button>
+    <button role="tab" aria-selected="false" data-tab="community"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v2h3v3a5 5 0 0 1-4.3 4.95A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-3.7-2.95A5 5 0 0 1 3 8V5h3V3Zm0 4H5v1c0 1.2.7 2.3 1.7 2.8A6 6 0 0 1 6 8V7Zm12 0v1c0 1-.2 1.9-.7 2.8A3.1 3.1 0 0 0 19 8V7h-1Z"/></svg><span data-i="community">Community</span></button>
+    <button role="tab" aria-selected="false" data-tab="impact"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5S10 2 6 6c-3.2 3.2-2.5 7.6-1.2 9.4L2 18.2 3.4 19.6l2.8-2.8c1.8 1.3 6.2 2 9.4-1.2 4-4 4.9-12.1 4.9-12.1Zm-6.3 10.6c-1.9 1.9-4.4 2.1-6.1 1.5L13 10.7l-1.4-1.4-4.9 4.9c-.6-1.7-.4-4.2 1.5-6.1 2.3-2.3 7.4-3 10-3.1-.2 2.6-.8 6.8-4 9.1Z"/></svg><span data-i="impact">Impact</span></button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="mhead"><span style="width:44px"></span><div class="title" id="mTitle"></div><button class="x" id="mClose" aria-label="Close"><svg width="11" height="11" viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <div class="mbody" id="mBody"></div>
+  </section>
+
+  <!-- onboarding -->
+  <section id="onb" aria-label="Welcome to FoodMap" data-page="0">
+    <div class="page on" data-p="0">
+      <div class="art"><canvas id="globe" width="660" height="660" aria-label="Spinning globe with Sri Lanka highlighted"></canvas></div>
+      <h1>FoodMap</h1>
+      <p>Surplus food on one street, hungry neighbours on the next. FoodMap puts both on the same map.</p>
+      <p class="footnote" style="margin-top:6px">Pilot: Sri Lanka <i data-ico="flagLK"></i> · Built to work in any country</p>
+    </div>
+    <div class="page" data-p="1">
+      <div class="art" id="art3dIsland"><img src="assets/island.webp" alt="Sri Lanka built from real elevation and satellite data" style="width:100%;height:100%;object-fit:contain"></div>
+      <h1>Every meal finds its way</h1>
+      <div class="feat"><div class="fi" style="background:var(--red)"><i data-ico="bowl"></i></div><div><b>Donors share in 30 seconds</b><p class="l2">Hotels, farmers and homes list surplus. Safety is checked for you.</p></div></div>
+      <div class="feat"><div class="fi" style="background:var(--indigo)"><i data-ico="sparkles"></i></div><div><b>AI finds the right match</b><p class="l2">Elders' homes, shelters and families, ranked before food expires.</p></div></div>
+      <div class="feat"><div class="fi" style="background:var(--orange)"><i data-ico="trophy"></i></div><div><b>Helpers play for good</b><p class="l2">Missions, badges and district quests reward safe, confirmed deliveries.</p></div></div>
+    </div>
+    <div class="page" data-p="2">
+      <div class="art"><model-viewer class="kiri3d" src="assets/3d/kiri.glb" poster="assets/kiri.webp" alt="Kiri, the FoodMap elephant guide, waving hello" animation-name="Idle" autoplay camera-orbit="15deg 80deg auto" disable-zoom disable-pan interaction-prompt="none" shadow-intensity="0.7" exposure="1.05" environment-image="neutral" style="width:100%;height:100%"></model-viewer></div>
+      <h1>Your privacy comes first</h1>
+      <div class="feat"><div class="fi" style="background:var(--blue)"><i data-ico="pin"></i></div><div><b>Approximate location</b><p class="l2">Homes and families are shown within 500 m, never exactly.</p></div></div>
+      <div class="feat"><div class="fi" style="background:var(--green)"><i data-ico="handHeart"></i></div><div><b>Dignity by design</b><p class="l2">Receivers are never ranked, named or asked for proof of income.</p></div></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button class="btn filled" id="onbNext">Continue</button>
+    <button class="btn plain" id="onbSkip">Not Now</button>
+  </section>
+
+  <!-- account: log in, create account, forgot / reset password -->
+  <section id="auth" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+    <div class="authCard">
+      <img class="authLogo" src="assets/kiri.webp" alt="" width="84" height="84">
+      <div class="authBody"></div>
+      <button class="btn plain" type="button" data-auth="guest">Continue as Guest</button>
+    </div>
+  </section>
+
+  <div id="statusBg" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="homebar" aria-hidden="true"></div>
+</div>
+
+</body>
+</html>
